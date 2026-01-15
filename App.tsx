@@ -561,10 +561,10 @@ const MemberCard: React.FC<{ user: User }> = ({ user }) => {
     // NOTE: Please replace these URLs with your "clean" (no text) background images.
     const getCardImage = () => {
         switch(rank) {
-            case 'REGULAR': return 'https://placehold.co/600x380/black/white?text=Regular+BG'; // Replace with Clean Regular Image
-            case 'GOLD': return 'https://placehold.co/600x380/black/gold?text=Gold+BG'; // Replace with Clean Gold Image
-            case 'PREMIUM': return 'https://placehold.co/600x380/black/e5e7eb?text=Premium+BG'; // Replace with Clean Premium Image
-            case 'SOCIO': return 'https://placehold.co/600x380/black/cyan?text=Socio+BG'; // Replace with Clean Socio Image
+            case 'REGULAR': return 'https://d.kuku.lu/27d7vhtmd'; // Replace with Clean Regular Image
+            case 'GOLD': return 'https://d.kuku.lu/f2xkkhfep'; // Replace with Clean Gold Image
+            case 'PREMIUM': return 'https://d.kuku.lu/fpawdf5xa'; // Replace with Clean Premium Image
+            case 'SOCIO': return 'https://d.kuku.lu/p33tb8f6a'; // Replace with Clean Socio Image
             default: return 'https://placehold.co/600x380/181b1c/white?text=Member+BG';
         }
     };
