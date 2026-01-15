@@ -561,10 +561,10 @@ const MemberCard: React.FC<{ user: User }> = ({ user }) => {
     // NOTE: Please replace these URLs with your "clean" (no text) background images.
     const getCardImage = () => {
         switch(rank) {
-            case 'REGULAR': return '/regular.png'; // Replace with Clean Regular Image
-            case 'GOLD': return 'gold.png'; // Replace with Clean Gold Image
-            case 'PREMIUM': return 'premium.png'; // Replace with Clean Premium Image
-            case 'SOCIO': return 'socio.png'; // Replace with Clean Socio Image
+            case 'REGULAR': return 'https://placehold.co/600x380/black/white?text=Regular+BG'; // Replace with Clean Regular Image
+            case 'GOLD': return 'https://placehold.co/600x380/black/gold?text=Gold+BG'; // Replace with Clean Gold Image
+            case 'PREMIUM': return 'https://placehold.co/600x380/black/e5e7eb?text=Premium+BG'; // Replace with Clean Premium Image
+            case 'SOCIO': return 'https://placehold.co/600x380/black/cyan?text=Socio+BG'; // Replace with Clean Socio Image
             default: return 'https://placehold.co/600x380/181b1c/white?text=Member+BG';
         }
     };
@@ -641,7 +641,8 @@ const LiveScorer: React.FC<{ game: Game; players: Player[]; onClose: () => void 
                 <Button onClick={() => handleEvent('STRIKE')}>Strike</Button>
                 <Button onClick={() => handleEvent('BALL')}>Ball</Button>
                 <Button onClick={() => handleEvent('FOUL')}>Foul</Button>
-                <Button onClick={() => handleEvent('OUT')}>Out</Button>
+                <Button onClick={() => handleEvent('FLY_OUT')}>Fly Out</Button>
+                <Button onClick={() => handleEvent('GROUND_OUT')}>Gnd Out</Button>
                 <Button onClick={() => handleEvent('SINGLE')}>Single</Button>
                 <Button onClick={() => handleEvent('DOUBLE')}>Double</Button>
                 <Button onClick={() => handleEvent('TRIPLE')}>Triple</Button>
