@@ -561,10 +561,10 @@ const MemberCard: React.FC<{ user: User }> = ({ user }) => {
     // NOTE: Please replace these URLs with your "clean" (no text) background images.
     const getCardImage = () => {
         switch(rank) {
-            case 'REGULAR': return 'https://d.kuku.lu/27d7vhtmd'; // Replace with Clean Regular Image
-            case 'GOLD': return 'https://d.kuku.lu/f2xkkhfep'; // Replace with Clean Gold Image
-            case 'PREMIUM': return 'https://d.kuku.lu/fpawdf5xa'; // Replace with Clean Premium Image
-            case 'SOCIO': return 'https://d.kuku.lu/p33tb8f6a'; // Replace with Clean Socio Image
+            case 'REGULAR': return 'https://placehold.co/600x380/black/white?text=Regular+BG'; // Replace with Clean Regular Image
+            case 'GOLD': return 'https://placehold.co/600x380/black/gold?text=Gold+BG'; // Replace with Clean Gold Image
+            case 'PREMIUM': return 'https://placehold.co/600x380/black/e5e7eb?text=Premium+BG'; // Replace with Clean Premium Image
+            case 'SOCIO': return 'https://placehold.co/600x380/black/cyan?text=Socio+BG'; // Replace with Clean Socio Image
             default: return 'https://placehold.co/600x380/181b1c/white?text=Member+BG';
         }
     };
@@ -886,16 +886,52 @@ const AdminContentManager: React.FC = () => {
 // --- Mock/Placeholder Components for Missing Parts ---
 
 const AcademyInfo: React.FC = () => {
+    const { t } = useTranslation();
     const [content, setContent] = useState<AcademyContent[]>([]);
     useEffect(() => store.subscribeAcademyContent(setContent), []);
+
     return (
-        <div className="space-y-4">
-            <h2 className="text-xl font-bold">Waves Academy</h2>
-            {content.map(c => (
-                <Card key={c.contentId} title={c.title}>
-                    <p>{c.body}</p>
-                </Card>
-            ))}
+        <div className="space-y-6 animate-in fade-in">
+            <div className="bg-wave-800 rounded-xl p-6 text-white text-center">
+                <h2 className="text-2xl font-bold mb-2">Waves Academy</h2>
+                <p className="text-slate-400 text-sm">プロが教える野球教室。会員限定コンテンツ配信中。</p>
+            </div>
+
+            {content.length === 0 ? (
+                <div className="text-center py-10 text-slate-500 bg-white rounded-xl border border-slate-100">
+                    <p>コンテンツはまだありません</p>
+                </div>
+            ) : (
+                <div className="space-y-4">
+                    {content.map(c => (
+                        <div key={c.contentId} className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                            {c.type === 'VIDEO' ? (
+                                <div className="aspect-video w-full bg-black">
+                                     <iframe 
+                                         width="100%" 
+                                         height="100%" 
+                                         src={`https://www.youtube.com/embed/${c.body}`} 
+                                         title={c.title} 
+                                         frameBorder="0" 
+                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                         allowFullScreen
+                                     ></iframe>
+                                </div>
+                            ) : null}
+                            <div className="p-4">
+                                <div className="flex items-center gap-2 mb-2">
+                                    <Badge color={c.type === 'VIDEO' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'}>
+                                        {c.type === 'VIDEO' ? 'VIDEO' : 'NOTICE'}
+                                    </Badge>
+                                    <span className="text-xs text-slate-400">{new Date(c.createdAt).toLocaleDateString()}</span>
+                                </div>
+                                <h3 className="font-bold text-lg mb-2">{c.title}</h3>
+                                {c.type === 'NOTICE' && <p className="text-slate-600 text-sm whitespace-pre-wrap">{c.body}</p>}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 };

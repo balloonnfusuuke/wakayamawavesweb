@@ -1,4 +1,5 @@
-import { User, UserRole, Event, Reward, PointLog, LogType, Redemption, RedemptionStatus, NewsItem, Game, Player } from '../types';
+
+import { User, UserRole, Event, Reward, PointLog, LogType, Redemption, RedemptionStatus, NewsItem, Game, Player, AcademyContent } from '../types';
 
 export const INITIAL_USERS: User[] = [
   {
@@ -39,7 +40,7 @@ export const INITIAL_EVENTS: Event[] = [
     startAt: new Date().toISOString(),
     endAt: new Date(Date.now() + 86400000 * 30).toISOString(),
     active: true,
-    actionUrl: 'https://twitter.com/intent/tweet?text=%E5%92%8C%E6%AD%8C%E5%B1%B1%E3%82%A6%E3%82%A4%E3%83%96%E3%82%B9%E3%82%92%E5%BF%9C%E6%8F%B4%E3%81%97%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%EF%BC%81%20%23%E5%92%8C%E6%AD%8C%E5%B1%B1%E3%82%A6%E3%82%A7%E3%82%A4%E3%83%96%E3%82%B9'
+    actionUrl: 'https://twitter.com/intent/tweet?text=%E5%92%8C%E6%AD%8C%E5%B1%B1%E3%82%A6%E3%82%A4%E3%83%96%E3%82%B9%E3%82%92%E5%BF%9C%E6%8F%B4%E3%81%97%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%EF%BC%81%20%23%E5%92%8C%E6%AD%8C%E5%B1%B1%E3%82%A6%E3%82%A4%E3%83%96%E3%82%B9'
   },
   {
     eventId: 'evt_invite',
@@ -226,4 +227,22 @@ export const INITIAL_PLAYERS: Player[] = [
     highlights: [],
     stats: { era: "1.98", wins: 5, saves: 2, strikeouts: 45, inningsPitched: 36.1, earnedRuns: 8 }
   }
+];
+
+export const INITIAL_ACADEMY_CONTENT: AcademyContent[] = [
+    {
+        contentId: 'ac_1',
+        type: 'VIDEO',
+        title: '【投手編】プロが教える！基本の投球フォーム解説',
+        body: 'ScMzIvxBSi4', // Sample YouTube ID
+        createdAt: new Date().toISOString(),
+        isImportant: true
+    },
+    {
+        contentId: 'ac_2',
+        type: 'NOTICE',
+        title: '7月の合同練習スケジュールについて',
+        body: 'アカデミー会員の皆様\n\n平素より当アカデミーをご利用いただきありがとうございます。\n7月の合同練習日程は以下の通りです。\n\n・7月10日(土) 10:00-12:00 @紀三井寺球場\n・7月24日(土) 10:00-12:00 @紀三井寺球場\n\n持ち物：グラブ、スパイク、水分\n欠席される場合は前日までにご連絡ください。',
+        createdAt: new Date(Date.now() - 86400000).toISOString()
+    }
 ];

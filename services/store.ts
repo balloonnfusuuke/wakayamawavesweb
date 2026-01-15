@@ -5,7 +5,7 @@ import {
   onSnapshot, query, where, orderBy, limit, Timestamp, writeBatch, getDocs, deleteDoc, arrayUnion, arrayRemove 
 } from 'firebase/firestore';
 import { User, Event, Reward, PointLog, Redemption, RedemptionStatus, LogType, UserRole, NewsItem, Game, GameResult, Player, EventType, ScoreboardState, GameEvent, HitDirection, HitQuality, PitchType, PitchVelocity, Sponsor, MemberRank, AcademyContent } from '../types';
-import { INITIAL_USERS, INITIAL_EVENTS, INITIAL_REWARDS, INITIAL_NEWS, INITIAL_GAMES, INITIAL_PLAYERS } from './mockData';
+import { INITIAL_USERS, INITIAL_EVENTS, INITIAL_REWARDS, INITIAL_NEWS, INITIAL_GAMES, INITIAL_PLAYERS, INITIAL_ACADEMY_CONTENT } from './mockData';
 
 // Firestore Converter Helper
 const converter = <T>() => ({
@@ -764,6 +764,12 @@ export class StoreService {
         INITIAL_PLAYERS.forEach(p => {
            const ref = doc(collection(db, 'players'));
            batch.set(ref, { ...p, playerId: ref.id });
+        });
+
+        // Seed Academy Content
+        INITIAL_ACADEMY_CONTENT.forEach(c => {
+           const ref = doc(collection(db, 'academyContent'));
+           batch.set(ref, { ...c, contentId: ref.id });
         });
 
         await batch.commit();
