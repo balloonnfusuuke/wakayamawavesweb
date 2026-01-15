@@ -641,7 +641,8 @@ const LiveScorer: React.FC<{ game: Game; players: Player[]; onClose: () => void 
                 <Button onClick={() => handleEvent('STRIKE')}>Strike</Button>
                 <Button onClick={() => handleEvent('BALL')}>Ball</Button>
                 <Button onClick={() => handleEvent('FOUL')}>Foul</Button>
-                <Button onClick={() => handleEvent('OUT')}>Out</Button>
+                <Button onClick={() => handleEvent('FLY_OUT')}>Fly Out</Button>
+                <Button onClick={() => handleEvent('GROUND_OUT')}>Gnd Out</Button>
                 <Button onClick={() => handleEvent('SINGLE')}>Single</Button>
                 <Button onClick={() => handleEvent('DOUBLE')}>Double</Button>
                 <Button onClick={() => handleEvent('TRIPLE')}>Triple</Button>
