@@ -1,0 +1,15 @@
+{
+  "appId": "com.wakayamawaves.app",
+  "appName": "Wakayama Waves",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "body",
+      "style": "dark",
+      "resizeOnFullScreen": true
+    }
+  }
+}

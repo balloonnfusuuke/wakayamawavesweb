@@ -1,0 +1,7 @@
+{
+  "name": "wakayama-waves-web",
+  "description": "A fan engagement platform fostering relationships through goodwill points. Fans support the team's environment (meals, gear) via cheering actions.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
